@@ -1,0 +1,850 @@
+{
+ "style": "board",
+ "length": [
+  62,
+  75
+ ],
+ "voice": true,
+ "narrator": {
+  "name": "af_heart",
+  "speed": 0.97
+ },
+ "captions": "phrases",
+ "boards": {
+  "wrapped": {
+   "nodes": [
+    {
+     "id": "api",
+     "label": "Event API",
+     "sub": "takes in plays",
+     "icon": "server",
+     "x": 720,
+     "y": 380
+    },
+    {
+     "id": "db",
+     "label": "Database",
+     "sub": "one write per play",
+     "icon": "database",
+     "x": 720,
+     "y": 760,
+     "color": "#2f6bff"
+    },
+    {
+     "id": "queue",
+     "label": "Queue",
+     "sub": "soaks up spikes",
+     "icon": "queue",
+     "x": 720,
+     "y": 760
+    },
+    {
+     "id": "storage",
+     "label": "File storage",
+     "sub": "cheap, huge",
+     "icon": "bucket",
+     "x": 720,
+     "y": 1120
+    },
+    {
+     "id": "job",
+     "label": "Nightly job",
+     "sub": "adds up plays",
+     "icon": "gear",
+     "x": 720,
+     "y": 1480
+    },
+    {
+     "id": "kv",
+     "label": "Key-value store",
+     "sub": "fast lookups",
+     "icon": "database",
+     "x": 720,
+     "y": 1860
+    },
+    {
+     "id": "summary",
+     "label": "Summary API",
+     "sub": "reads one row",
+     "icon": "bolt",
+     "x": 250,
+     "y": 1860
+    }
+   ],
+   "links": [
+    {
+     "from": "phone",
+     "to": "api",
+     "label": "play"
+    },
+    {
+     "from": "api",
+     "to": "db"
+    },
+    {
+     "from": "api",
+     "to": "queue"
+    },
+    {
+     "from": "queue",
+     "to": "storage"
+    },
+    {
+     "from": "storage",
+     "to": "job",
+     "label": "yesterday"
+    },
+    {
+     "from": "job",
+     "to": "kv",
+     "label": "+ today"
+    },
+    {
+     "from": "kv",
+     "to": "summary"
+    },
+    {
+     "from": "summary",
+     "to": "phone2"
+    }
+   ],
+   "cards": [
+    {
+     "id": "events",
+     "title": "play events",
+     "x": 250,
+     "y": 900,
+     "cols": [
+      "user",
+      "song",
+      "time"
+     ],
+     "rows": [
+      [
+       "u_42",
+       "song_881",
+       "09:14"
+      ],
+      [
+       "u_7",
+       "song_120",
+       "09:14"
+      ],
+      [
+       "u_42",
+       "song_390",
+       "09:15"
+      ],
+      [
+       "u_93",
+       "song_881",
+       "09:15"
+      ]
+     ]
+    },
+    {
+     "id": "files",
+     "title": "files",
+     "x": 250,
+     "y": 1250,
+     "cols": [
+      "file",
+      "plays"
+     ],
+     "rows": [
+      [
+       "03-01_09.log",
+       "4.1M"
+      ],
+      [
+       "03-01_10.log",
+       "4.6M"
+      ],
+      [
+       "03-01_11.log",
+       "5.2M"
+      ]
+     ]
+    },
+    {
+     "id": "daily",
+     "title": "today, per user",
+     "x": 250,
+     "y": 1570,
+     "cols": [
+      "user",
+      "song",
+      "plays"
+     ],
+     "rows": [
+      [
+       "u_42",
+       "song_881",
+       "3"
+      ],
+      [
+       "u_42",
+       "song_390",
+       "1"
+      ],
+      [
+       "u_7",
+       "song_120",
+       "5"
+      ]
+     ]
+    },
+    {
+     "id": "row",
+     "title": "row: u_42",
+     "x": 720,
+     "y": 2250,
+     "cols": [
+      "field",
+      "value"
+     ],
+     "rows": [
+      [
+       "top song",
+       "song_881"
+      ],
+      [
+       "top artist",
+       "artist_12"
+      ],
+      [
+       "minutes",
+       "41,280"
+      ]
+     ]
+    }
+   ],
+   "phones": [
+    {
+     "id": "phone",
+     "x": 230,
+     "y": 380,
+     "screens": [
+      {
+       "kind": "intro",
+       "text": "Your 2026\nin music",
+       "sub": "Tap to see your year"
+      },
+      {
+       "kind": "songs",
+       "title": "Your top songs",
+       "items": [
+        "Neon Lemon",
+        "Bus 42 Home",
+        "Static Bloom",
+        "Paper Comets",
+        "Low Tide Disco"
+       ]
+      },
+      {
+       "kind": "artists",
+       "title": "Your top artists",
+       "items": [
+        "Mira Vale",
+        "The Quiet Owls",
+        "DJ Kettle",
+        "Sunny Ferro"
+       ]
+      },
+      {
+       "kind": "stat",
+       "title": "You listened a lot",
+       "value": 41280,
+       "label": "minutes this year"
+      },
+      {
+       "kind": "player",
+       "song": "Neon Lemon",
+       "artist": "Mira Vale"
+      }
+     ]
+    },
+    {
+     "id": "phone2",
+     "x": 250,
+     "y": 2330,
+     "screens": [
+      {
+       "kind": "intro",
+       "text": "Your 2026\nin music",
+       "sub": "Ready in 12 ms"
+      },
+      {
+       "kind": "songs",
+       "title": "Your top songs",
+       "items": [
+        "Neon Lemon",
+        "Bus 42 Home",
+        "Static Bloom",
+        "Paper Comets"
+       ]
+      }
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "id": "hook",
+     "title": "This one screen",
+     "x": 720,
+     "y": 380,
+     "w": 460,
+     "color": "#ff3d8b",
+     "items": [
+      {
+       "kind": "stat",
+       "label": "to load",
+       "value": 12,
+       "suffix": " ms"
+      },
+      {
+       "kind": "stat",
+       "label": "to build",
+       "value": 365,
+       "suffix": " days"
+      }
+     ]
+    },
+    {
+     "id": "crowd",
+     "title": "All at once",
+     "x": 720,
+     "y": 380,
+     "w": 460,
+     "color": "#2f6bff",
+     "items": [
+      {
+       "kind": "crowd",
+       "count": 72
+      },
+      {
+       "kind": "stat",
+       "label": "people",
+       "value": 200000000
+      }
+     ]
+    },
+    {
+     "id": "perday",
+     "title": "Every single day",
+     "x": 720,
+     "y": 760,
+     "w": 520,
+     "color": "#ff3d8b",
+     "items": [
+      {
+       "kind": "stat",
+       "label": "play events",
+       "value": 4000000000
+      }
+     ]
+    },
+    {
+     "id": "trick",
+     "title": "Each night",
+     "x": 265,
+     "y": 1570,
+     "w": 460,
+     "color": "#0fa56b",
+     "items": [
+      {
+       "kind": "check",
+       "text": "Recount the year",
+       "ok": false
+      },
+      {
+       "kind": "check",
+       "text": "Add only today",
+       "ok": true
+      }
+     ]
+    },
+    {
+     "id": "ms",
+     "x": 690,
+     "y": 2560,
+     "w": 400,
+     "color": "#ff5a36",
+     "items": [
+      {
+       "kind": "stat",
+       "label": "to load",
+       "value": 12,
+       "suffix": " ms"
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "title": "Cheat sheet",
+     "x": 540,
+     "y": 900,
+     "w": 800,
+     "color": "#0fa56b",
+     "tilt": -1.5,
+     "pin": "screen",
+     "items": [
+      {
+       "kind": "check",
+       "text": "Log every play"
+      },
+      {
+       "kind": "check",
+       "text": "Queue it, save cheap files"
+      },
+      {
+       "kind": "check",
+       "text": "Add up once a night"
+      },
+      {
+       "kind": "check",
+       "text": "Keep running totals"
+      },
+      {
+       "kind": "check",
+       "text": "December: read one row"
+      }
+     ]
+    },
+    {
+     "id": "next",
+     "x": 540,
+     "y": 1235,
+     "w": 760,
+     "color": "#2f6bff",
+     "tilt": 1.2,
+     "pin": "screen",
+     "items": [
+      {
+       "kind": "text",
+       "text": "Follow for more  \u2192"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "How does this load so fast?",
+   "say": "This screen takes twelve milliseconds to load. But it took a whole year to build.",
+   "steps": [
+    {
+     "at": 0,
+     "show": [
+      "phone"
+     ],
+     "focus": [
+      "phone"
+     ]
+    },
+    {
+     "on": "twelve",
+     "show": [
+      "hook",
+      "hook#0"
+     ],
+     "focus": [
+      "phone",
+      "hook"
+     ]
+    },
+    {
+     "on": "whole",
+     "show": [
+      "hook#1"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "How does this load so fast?",
+   "say": "Every December, two hundred million people open it. All at the same time. Your top five songs, the ones you had on repeat. The artists you loved most. Every minute you listened. Ready the moment you tap.",
+   "steps": [
+    {
+     "on": "two",
+     "hide": [
+      "hook"
+     ],
+     "show": [
+      "crowd"
+     ],
+     "focus": [
+      "phone",
+      "crowd"
+     ]
+    },
+    {
+     "on": "top",
+     "hide": [
+      "crowd"
+     ],
+     "show": [
+      "phone#1"
+     ],
+     "focus": [
+      "phone"
+     ]
+    },
+    {
+     "on": "artists",
+     "show": [
+      "phone#2"
+     ]
+    },
+    {
+     "on": "minute",
+     "show": [
+      "phone#3"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "1 \u00b7 Log every play",
+   "say": "Here's how you'd build it. Every time you press play, the app sends a tiny event. Who you are, which song, and when.",
+   "steps": [
+    {
+     "on": "press",
+     "show": [
+      "phone#4"
+     ],
+     "focus": [
+      "phone"
+     ]
+    },
+    {
+     "on": "tiny",
+     "show": [
+      "api",
+      "phone>api"
+     ],
+     "focus": [
+      "phone",
+      "api"
+     ]
+    },
+    {
+     "on": "who",
+     "show": [
+      "events"
+     ],
+     "focus": [
+      "phone",
+      "api",
+      "events"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "2 \u00b7 Buffer, then store",
+   "say": "That's four billion events a day. Write each one straight into a database, and it melts. So instead, they drop into a queue. And the queue saves them as cheap files.",
+   "steps": [
+    {
+     "on": "four",
+     "show": [
+      "perday"
+     ],
+     "focus": [
+      "api",
+      "perday"
+     ]
+    },
+    {
+     "on": "database",
+     "hide": [
+      "perday"
+     ],
+     "show": [
+      "db",
+      "api>db"
+     ],
+     "focus": [
+      "api",
+      "db"
+     ]
+    },
+    {
+     "on": "melts",
+     "warn": [
+      "db"
+     ]
+    },
+    {
+     "on": "queue",
+     "hide": [
+      "db",
+      "api>db"
+     ],
+     "show": [
+      "queue",
+      "api>queue"
+     ],
+     "focus": [
+      "api",
+      "queue"
+     ]
+    },
+    {
+     "on": "cheap",
+     "show": [
+      "storage",
+      "queue>storage",
+      "files"
+     ],
+     "focus": [
+      "queue",
+      "storage",
+      "files"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "3 \u00b7 Add up once a night",
+   "say": "Once a night, a job reads yesterday's files, and adds up the plays for each user.",
+   "steps": [
+    {
+     "on": "job",
+     "show": [
+      "job",
+      "storage>job"
+     ],
+     "focus": [
+      "storage",
+      "job"
+     ]
+    },
+    {
+     "on": "adds",
+     "show": [
+      "daily"
+     ],
+     "focus": [
+      "job",
+      "daily"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "4 \u00b7 The trick",
+   "say": "And here's the trick most people miss. It never recounts the year. It only adds today on top of the running total.",
+   "steps": [
+    {
+     "on": "trick",
+     "hide": [
+      "daily"
+     ],
+     "show": [
+      "trick"
+     ],
+     "focus": [
+      "job",
+      "trick"
+     ]
+    },
+    {
+     "on": "never",
+     "show": [
+      "trick#0"
+     ]
+    },
+    {
+     "on": "only",
+     "show": [
+      "trick#1"
+     ]
+    },
+    {
+     "on": "running",
+     "show": [
+      "kv",
+      "job>kv"
+     ],
+     "focus": [
+      "job",
+      "kv",
+      "trick"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "5 \u00b7 One row per user",
+   "say": "Those totals sit in a fast key value store. One row per user.",
+   "steps": [
+    {
+     "on": "key",
+     "hide": [
+      "trick"
+     ],
+     "focus": [
+      "kv"
+     ]
+    },
+    {
+     "on": "row",
+     "show": [
+      "row"
+     ],
+     "focus": [
+      "kv",
+      "row"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "6 \u00b7 December: just read",
+   "say": "So in December, nothing heavy runs. The app reads one row, and your year appears in twelve milliseconds.",
+   "steps": [
+    {
+     "on": "december",
+     "show": [
+      "phone2"
+     ],
+     "focus": [
+      "kv",
+      "phone2"
+     ],
+     "camera": [
+      "kv",
+      "summary",
+      "phone2",
+      "ms"
+     ]
+    },
+    {
+     "on": "reads",
+     "show": [
+      "summary",
+      "kv>summary",
+      "summary>phone2"
+     ],
+     "focus": [
+      "kv",
+      "summary",
+      "phone2"
+     ],
+     "camera": [
+      "kv",
+      "summary",
+      "phone2",
+      "ms"
+     ]
+    },
+    {
+     "on": "appears",
+     "show": [
+      "phone2#1"
+     ],
+     "focus": [
+      "summary",
+      "phone2"
+     ],
+     "camera": [
+      "kv",
+      "summary",
+      "phone2",
+      "ms"
+     ]
+    },
+    {
+     "on": "twelve",
+     "show": [
+      "ms"
+     ],
+     "focus": [
+      "summary",
+      "phone2",
+      "ms"
+     ],
+     "camera": [
+      "kv",
+      "summary",
+      "phone2",
+      "ms"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "board": "wrapped",
+   "seconds": 1,
+   "heading": "The whole idea",
+   "say": "Do the hard work slowly, so the big day is instant. Save this for your next interview, and follow for more.",
+   "steps": [
+    {
+     "on": "hard",
+     "hide": [
+      "ms"
+     ],
+     "show": [
+      "recap"
+     ],
+     "focus": [
+      "recap"
+     ],
+     "camera": [
+      "phone",
+      "api",
+      "queue",
+      "storage",
+      "job",
+      "kv",
+      "summary",
+      "phone2",
+      "events",
+      "files",
+      "row"
+     ]
+    },
+    {
+     "on": "follow",
+     "show": [
+      "next"
+     ],
+     "focus": [
+      "recap",
+      "next"
+     ]
+    }
+   ]
+  }
+ ],
+ "theme": {
+  "accent": "#ff5a36"
+ }
+}

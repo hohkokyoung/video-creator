@@ -1,0 +1,682 @@
+{
+  "style": "board",
+  "length": [
+    62,
+    75
+  ],
+  "voice": true,
+  "narrator": {
+    "name": "af_heart",
+    "speed": 0.97
+  },
+  "captions": "phrases",
+  "theme": {
+    "accent": "#ff5a36"
+  },
+  "channel": "tech",
+  "post": {
+    "title": "How a ride app finds your driver in seconds",
+    "caption": "The closest car isn't always yours. Here's how a ride app can search 100,000 cars by checking just 35.",
+    "summary": "How a ride app can find a driver: why working out a route to every car fails, cutting the city into hexagon cells (a geospatial index), searching your cell and the ring around it, and ranking by ETA instead of distance. The city, car counts and minutes are made-up examples.\n\nFurther reading:\n- Uber Engineering on H3, its hexagon grid: https://www.uber.com/us/en/blog/h3/\n- Uber on matching riders and drivers: https://www.uber.com/us/en/marketplace/matching/",
+    "hashtags": [
+      "#systemdesign",
+      "#programming"
+    ],
+    "coverAt": 3.5
+  },
+  "boards": {
+    "ride": {
+      "nodes": [
+        {
+          "id": "server",
+          "label": "Server",
+          "sub": "finds your driver",
+          "icon": "server",
+          "x": 500,
+          "y": 1880,
+          "w": 340,
+          "color": "#2f6bff"
+        }
+      ],
+      "links": [],
+      "visuals": [
+        {
+          "id": "city",
+          "kind": "city",
+          "title": "One corner of the city",
+          "x": 500,
+          "y": 500
+        },
+        {
+          "id": "why",
+          "kind": "neighbours",
+          "title": "Steps to each neighbour",
+          "x": 500,
+          "y": 2700
+        }
+      ],
+      "cards": [
+        {
+          "id": "index",
+          "title": "geospatial index",
+          "x": 500,
+          "y": 1145,
+          "w": 700,
+          "cols": [
+            "Cell",
+            "Cars inside"
+          ],
+          "rows": [
+            [
+              "D3",
+              "91, 92, 93, 94, 95"
+            ],
+            [
+              "D4",
+              "96, 97, 98, 99, 100"
+            ],
+            [
+              "D5",
+              "101, 102, 103, 104, 105"
+            ]
+          ]
+        }
+      ],
+      "pops": [
+        {
+          "id": "cars",
+          "x": 500,
+          "y": 1085,
+          "w": 520,
+          "color": "#2f6bff",
+          "tilt": -1.5,
+          "items": [
+            {
+              "kind": "stat",
+              "label": "cars in the whole city",
+              "value": 100000
+            }
+          ]
+        },
+        {
+          "id": "one",
+          "x": 500,
+          "y": 1085,
+          "w": 520,
+          "color": "#e5322d",
+          "tilt": 1.5,
+          "items": [
+            {
+              "kind": "stat",
+              "label": "routes, for 1 rider",
+              "value": 100000
+            }
+          ]
+        },
+        {
+          "id": "sum",
+          "title": "In one second (example)",
+          "x": 500,
+          "y": 1500,
+          "w": 700,
+          "color": "#8a4dff",
+          "tilt": -1,
+          "items": [
+            {
+              "kind": "text",
+              "text": "1,000 riders"
+            },
+            {
+              "kind": "text",
+              "text": "× 100,000 cars"
+            },
+            {
+              "kind": "stat",
+              "label": "routes to work out",
+              "value": 100000000
+            }
+          ]
+        },
+        {
+          "id": "few",
+          "x": 500,
+          "y": 1125,
+          "w": 600,
+          "color": "#0fa56b",
+          "tilt": -1.2,
+          "items": [
+            {
+              "kind": "text",
+              "text": "7 cells × 5 cars"
+            },
+            {
+              "kind": "stat",
+              "label": "cars to check",
+              "value": 35
+            }
+          ]
+        },
+        {
+          "id": "pick",
+          "x": 500,
+          "y": 1085,
+          "w": 640,
+          "color": "#2f6bff",
+          "tilt": -1,
+          "items": [
+            {
+              "kind": "check",
+              "text": "Closest: 12 min",
+              "ok": false
+            },
+            {
+              "kind": "check",
+              "text": "Twice as far: 4 min"
+            }
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "Cheat sheet",
+          "x": 540,
+          "y": 760,
+          "w": 800,
+          "color": "#0fa56b",
+          "tilt": -1.5,
+          "pin": "screen",
+          "items": [
+            {
+              "kind": "check",
+              "text": "Index: file cars by cell"
+            },
+            {
+              "kind": "check",
+              "text": "Search: your cell + the ring"
+            },
+            {
+              "kind": "check",
+              "text": "Rank: by ETA, not distance"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "x": 540,
+          "y": 1080,
+          "w": 760,
+          "color": "#2f6bff",
+          "tilt": 1.2,
+          "pin": "screen",
+          "items": [
+            {
+              "kind": "text",
+              "text": "Follow for more  →"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "Which car is yours?",
+      "say": "You tap book. A hundred thousand cars are moving in this city. Which one is yours?",
+      "steps": [
+        {
+          "at": -1,
+          "show": [
+            "city"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "cars"
+          ]
+        },
+        {
+          "on": "hundred",
+          "show": [
+            "cars",
+            "cars#0"
+          ],
+          "focus": [
+            "city",
+            "cars"
+          ],
+          "camera": [
+            "city",
+            "cars"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "1 · The obvious way",
+      "say": "The obvious way? Work out a route to every single car. That's a hundred thousand routes, for one rider.",
+      "steps": [
+        {
+          "on": "work",
+          "show": [
+            "city#1"
+          ],
+          "hide": [
+            "cars"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "one"
+          ]
+        },
+        {
+          "on": "hundred",
+          "show": [
+            "one",
+            "one#0"
+          ],
+          "focus": [
+            "city",
+            "one"
+          ],
+          "camera": [
+            "city",
+            "one"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "1 · The obvious way",
+      "say": "Now a thousand people book in the same second. That's a hundred million routes. The server melts.",
+      "steps": [
+        {
+          "at": 0,
+          "show": [
+            "server"
+          ],
+          "hide": [
+            "one"
+          ],
+          "focus": [
+            "server",
+            "sum"
+          ],
+          "camera": [
+            "server",
+            "sum"
+          ]
+        },
+        {
+          "on": "thousand",
+          "show": [
+            "sum"
+          ],
+          "focus": [
+            "server",
+            "sum"
+          ],
+          "camera": [
+            "server",
+            "sum"
+          ]
+        },
+        {
+          "on": "second",
+          "show": [
+            "sum#1"
+          ],
+          "focus": [
+            "server",
+            "sum"
+          ],
+          "camera": [
+            "server",
+            "sum"
+          ]
+        },
+        {
+          "on": "hundred",
+          "show": [
+            "sum#2"
+          ],
+          "focus": [
+            "server",
+            "sum"
+          ],
+          "camera": [
+            "server",
+            "sum"
+          ]
+        },
+        {
+          "on": "melts",
+          "show": [],
+          "warn": [
+            "server"
+          ],
+          "focus": [
+            "server",
+            "sum"
+          ],
+          "camera": [
+            "server",
+            "sum"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "2 · Cut up the city",
+      "say": "So cut the city into hexagons. Each cell gets an ID. Every car is filed under the cell it's in. That's a geospatial index.",
+      "steps": [
+        {
+          "at": 0,
+          "show": [],
+          "hide": [
+            "server",
+            "sum"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "index"
+          ]
+        },
+        {
+          "on": "into",
+          "show": [
+            "city#2"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "index"
+          ]
+        },
+        {
+          "on": "filed",
+          "show": [
+            "index"
+          ],
+          "focus": [
+            "city",
+            "index"
+          ],
+          "camera": [
+            "city",
+            "index"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "3 · Why hexagons?",
+      "say": "Why hexagons? All six neighbours are the same distance away. A square's corner neighbours are farther.",
+      "steps": [
+        {
+          "on": "why",
+          "show": [
+            "why"
+          ],
+          "hide": [
+            "index"
+          ],
+          "focus": [
+            "why"
+          ],
+          "camera": [
+            "why"
+          ]
+        },
+        {
+          "on": "square",
+          "show": [
+            "why#1"
+          ],
+          "focus": [
+            "why"
+          ],
+          "camera": [
+            "why"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "4 · Look nearby",
+      "say": "Now look up your cell, and the ring of six around it. Seven cells. Five cars in each. Thirty-five cars, not a hundred thousand.",
+      "steps": [
+        {
+          "at": 0,
+          "show": [],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "few"
+          ]
+        },
+        {
+          "on": "cell",
+          "show": [
+            "city#3"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "few"
+          ]
+        },
+        {
+          "on": "seven",
+          "show": [
+            "few",
+            "few#0"
+          ],
+          "focus": [
+            "city",
+            "few"
+          ],
+          "camera": [
+            "city",
+            "few"
+          ]
+        },
+        {
+          "on": "thirty",
+          "show": [
+            "few#1"
+          ],
+          "focus": [
+            "city",
+            "few"
+          ],
+          "camera": [
+            "city",
+            "few"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 1,
+      "heading": "5 · Closest isn't quickest",
+      "say": "So just pick the closest? It's four hundred metres away. But there's a river in between. And the only bridge is far down the road. That makes it twelve minutes.",
+      "steps": [
+        {
+          "on": "closest",
+          "show": [
+            "city#4"
+          ],
+          "hide": [
+            "few"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city"
+          ]
+        },
+        {
+          "on": "only",
+          "show": [
+            "city#5"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city"
+          ]
+        },
+        {
+          "on": "twelve",
+          "show": [
+            "city#6"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 10.8,
+      "heading": "6 · Rank by ETA",
+      "say": "So work out the drive time, but only for those thirty-five. This car is twice as far away. But it's on your side of the river. Four minutes. It wins.",
+      "steps": [
+        {
+          "on": "drive",
+          "show": [
+            "city#7"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "pick"
+          ]
+        },
+        {
+          "on": "this",
+          "show": [
+            "city#8"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "pick"
+          ]
+        },
+        {
+          "on": "four",
+          "show": [
+            "city#9"
+          ],
+          "focus": [
+            "city"
+          ],
+          "camera": [
+            "city",
+            "pick"
+          ]
+        },
+        {
+          "on": "wins",
+          "show": [
+            "pick",
+            "pick#0"
+          ],
+          "focus": [
+            "city",
+            "pick"
+          ],
+          "camera": [
+            "city",
+            "pick"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "ride",
+      "seconds": 5.5,
+      "heading": "The whole idea",
+      "say": "Cells to find them. ETA to rank them. Follow for more.",
+      "steps": [
+        {
+          "at": 0.1,
+          "show": [
+            "recap"
+          ],
+          "hide": [
+            "pick"
+          ],
+          "focus": [
+            "recap"
+          ],
+          "camera": [
+            "city"
+          ]
+        },
+        {
+          "on": "eta",
+          "show": [
+            "recap#2"
+          ]
+        },
+        {
+          "on": "follow",
+          "show": [
+            "next"
+          ],
+          "focus": [
+            "recap",
+            "next"
+          ]
+        }
+      ]
+    }
+  ]
+}

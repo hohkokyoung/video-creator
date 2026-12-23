@@ -1,0 +1,512 @@
+{
+  "style": "3d",
+  "length": [
+    62,
+    75
+  ],
+  "voice": true,
+  "narrator": {
+    "name": "af_heart",
+    "speed": 1.03
+  },
+  "captions": "story",
+  "music": {
+    "track": "beat",
+    "volume": 0.15
+  },
+  "cutSound": "whoosh",
+  "scenes": [
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 10
+      },
+      "shots": [
+        {
+          "shot": "chase"
+        },
+        {
+          "shot": "face"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 1",
+        "value": "10 km/h",
+        "note": "He missed the bus",
+        "tag": "2× faster every minute"
+      },
+      "say": "Sam just missed his bus. So every minute, he runs twice as fast.",
+      "bus": {
+        "speed": 30,
+        "start": 6
+      }
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 10
+      },
+      "shots": [
+        {
+          "shot": "side"
+        },
+        {
+          "shot": "chase"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 1",
+        "value": "10 km/h",
+        "note": "He missed the bus",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute one is an easy jog. The bus doesn't even notice.",
+      "bus": {
+        "speed": 30,
+        "start": 16
+      }
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 20
+      },
+      "shots": [
+        {
+          "shot": "feet"
+        },
+        {
+          "shot": "chase"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 2",
+        "value": "20 km/h",
+        "note": "Marathon pace",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute two. Twenty kilometers an hour. That's marathon pace.",
+      "bus": {
+        "speed": 30,
+        "start": 18
+      }
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 20
+      },
+      "shots": [
+        {
+          "shot": "side"
+        },
+        {
+          "shot": "chase"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 2",
+        "value": "20 km/h",
+        "note": "Marathon pace",
+        "tag": "2× faster every minute"
+      },
+      "say": "He's catching up. The bus is still winning, barely.",
+      "bus": {
+        "speed": 15,
+        "start": 16
+      }
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 40
+      },
+      "shots": [
+        {
+          "shot": "front"
+        },
+        {
+          "shot": "wide"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 3",
+        "value": "40 km/h",
+        "note": "Fastest sprinters ever",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute three. Forty. As fast as the fastest sprinters who ever lived.",
+      "bus": {
+        "speed": 10,
+        "start": 12
+      }
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 40
+      },
+      "shots": [
+        {
+          "shot": "wide"
+        },
+        {
+          "shot": "passby"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 3",
+        "value": "40 km/h",
+        "note": "Faster than the bus",
+        "tag": "2× faster every minute"
+      },
+      "say": "He just passed the bus. The driver is not okay.",
+      "bus": {
+        "speed": 0,
+        "start": 2
+      },
+      "people": [
+        {
+          "at": 10,
+          "reaction": "stare"
+        },
+        {
+          "at": 13,
+          "reaction": "stare"
+        }
+      ]
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 80
+      },
+      "shots": [
+        {
+          "shot": "chase"
+        },
+        {
+          "shot": "side"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 4",
+        "value": "80 km/h",
+        "note": "Main-road traffic speed",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute four. Eighty. That's the speed of traffic on a main road.",
+      "effects": [
+        "smoke"
+      ]
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 80
+      },
+      "shots": [
+        {
+          "shot": "feet"
+        },
+        {
+          "shot": "passby"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 4",
+        "value": "80 km/h",
+        "note": "His shoes are smoking",
+        "tag": "2× faster every minute"
+      },
+      "say": "His shoes are starting to smoke. People think it's a stunt.",
+      "effects": [
+        "smoke"
+      ],
+      "people": [
+        {
+          "at": 14,
+          "reaction": "cheer"
+        },
+        {
+          "at": 17,
+          "reaction": "cheer"
+        }
+      ]
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 160
+      },
+      "shots": [
+        {
+          "shot": "side"
+        },
+        {
+          "shot": "face"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 5",
+        "value": "160 km/h",
+        "note": "The shirt is gone",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute five. One sixty. The wind rips his shirt clean off.",
+      "effects": [
+        "shirt-rip",
+        "dust",
+        "smoke"
+      ]
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 160
+      },
+      "shots": [
+        {
+          "shot": "wide"
+        },
+        {
+          "shot": "passby"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 5",
+        "value": "160 km/h",
+        "note": "The shirt is gone",
+        "tag": "2× faster every minute"
+      },
+      "say": "Everyone he passes gets knocked off their feet.",
+      "effects": [
+        "dust",
+        "smoke"
+      ],
+      "shirtless": true,
+      "people": [
+        {
+          "at": 12,
+          "reaction": "fall"
+        },
+        {
+          "at": 22,
+          "reaction": "fall"
+        },
+        {
+          "at": 32,
+          "reaction": "fall"
+        },
+        {
+          "at": 42,
+          "reaction": "fall"
+        }
+      ],
+      "sfx": [
+        {
+          "sound": "thump",
+          "at": 1.2
+        },
+        {
+          "sound": "thump",
+          "at": 1.9
+        },
+        {
+          "sound": "thump",
+          "at": 2.6
+        },
+        {
+          "sound": "thump",
+          "at": 3.3
+        }
+      ],
+      "seconds": 4.0
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 320
+      },
+      "shots": [
+        {
+          "shot": "chase"
+        },
+        {
+          "shot": "front"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 6",
+        "value": "320 km/h",
+        "note": "Close to F1 top speed",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute six. Three twenty. That's close to a race car's top speed.",
+      "effects": [
+        "dust"
+      ],
+      "shirtless": true
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 320
+      },
+      "shots": [
+        {
+          "shot": "feet"
+        },
+        {
+          "shot": "side"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 6",
+        "value": "320 km/h",
+        "note": "Barefoot now",
+        "tag": "2× faster every minute"
+      },
+      "say": "His shoes just melted. He's running barefoot on hot pavement.",
+      "effects": [
+        "shoes-melt",
+        "dust"
+      ],
+      "shirtless": true
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 640
+      },
+      "shots": [
+        {
+          "shot": "overhead"
+        },
+        {
+          "shot": "chase"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 7",
+        "value": "640 km/h",
+        "note": "Half the speed of sound",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute seven. Six forty. More than half the speed of sound.",
+      "effects": [
+        "dust"
+      ],
+      "shirtless": true,
+      "shoeless": true
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 640
+      },
+      "shots": [
+        {
+          "shot": "face"
+        },
+        {
+          "shot": "side"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 7",
+        "value": "640 km/h",
+        "note": "Half the speed of sound",
+        "tag": "2× faster every minute"
+      },
+      "say": "The air in front of him is turning into a wall.",
+      "effects": [
+        "dust",
+        "vapor-cone"
+      ],
+      "shirtless": true,
+      "shoeless": true
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 1280
+      },
+      "shots": [
+        {
+          "shot": "side"
+        },
+        {
+          "shot": "wide"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 8",
+        "value": "1,280 km/h",
+        "note": "Faster than sound",
+        "tag": "2× faster every minute"
+      },
+      "say": "Minute eight. Twelve eighty. That's faster than sound itself.",
+      "effects": [
+        "sonic-boom",
+        "dust"
+      ],
+      "shirtless": true,
+      "shoeless": true,
+      "sfx": [
+        {
+          "sound": "thump",
+          "at": 1.1
+        }
+      ]
+    },
+    {
+      "type": "3d",
+      "action": {
+        "kind": "run",
+        "speed": 1280
+      },
+      "shots": [
+        {
+          "shot": "front"
+        },
+        {
+          "shot": "chase"
+        }
+      ],
+      "counter": {
+        "kicker": "Minute 8",
+        "value": "1,280 km/h",
+        "note": "Faster than sound",
+        "tag": "2× faster every minute"
+      },
+      "say": "And at minute nine, things get really dangerous.",
+      "effects": [
+        "vapor-cone",
+        "dust"
+      ],
+      "shirtless": true,
+      "shoeless": true,
+      "banner": {
+        "text": "Follow for part 2",
+        "at": 1.6
+      },
+      "seconds": 5.0
+    }
+  ]
+}

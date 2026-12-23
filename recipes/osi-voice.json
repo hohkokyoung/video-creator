@@ -1,0 +1,214 @@
+{
+  "style": "diagram",
+  "title": "7 Layers of the *OSI Model*",
+  "voice": true,
+  "diagrams": {
+    "osi": {
+      "columns": [
+        {
+          "id": "sender",
+          "title": "Sender",
+          "subtitle": "Adds headers",
+          "boxes": [
+            {
+              "id": "s7",
+              "badge": "7",
+              "label": "Application",
+              "sub": "HTTP, DNS"
+            },
+            {
+              "id": "s6",
+              "badge": "6",
+              "label": "Presentation",
+              "sub": "TLS, JPEG"
+            },
+            {
+              "id": "s5",
+              "badge": "5",
+              "label": "Session",
+              "sub": "Sockets"
+            },
+            {
+              "id": "s4",
+              "badge": "4",
+              "label": "Transport",
+              "sub": "TCP, UDP"
+            },
+            {
+              "id": "s3",
+              "badge": "3",
+              "label": "Network",
+              "sub": "IP, ICMP"
+            },
+            {
+              "id": "s2",
+              "badge": "2",
+              "label": "Data Link",
+              "sub": "Ethernet, MAC"
+            },
+            {
+              "id": "s1",
+              "badge": "1",
+              "label": "Physical",
+              "sub": "Cables, radio"
+            }
+          ]
+        },
+        {
+          "id": "receiver",
+          "title": "Receiver",
+          "subtitle": "Removes headers",
+          "boxes": [
+            {
+              "id": "r7",
+              "badge": "7",
+              "label": "Application",
+              "sub": "HTTP, DNS"
+            },
+            {
+              "id": "r6",
+              "badge": "6",
+              "label": "Presentation",
+              "sub": "TLS, JPEG"
+            },
+            {
+              "id": "r5",
+              "badge": "5",
+              "label": "Session",
+              "sub": "Sockets"
+            },
+            {
+              "id": "r4",
+              "badge": "4",
+              "label": "Transport",
+              "sub": "TCP, UDP"
+            },
+            {
+              "id": "r3",
+              "badge": "3",
+              "label": "Network",
+              "sub": "IP, ICMP"
+            },
+            {
+              "id": "r2",
+              "badge": "2",
+              "label": "Data Link",
+              "sub": "Ethernet, MAC"
+            },
+            {
+              "id": "r1",
+              "badge": "1",
+              "label": "Physical",
+              "sub": "Cables, radio"
+            }
+          ]
+        }
+      ],
+      "bridge": {
+        "label": "Cable or Wi-Fi"
+      },
+      "chipColors": {
+        "DATA": "#f5b041",
+        "TCP": "#a78bfa",
+        "IP": "#60a5fa",
+        "ETH": "#f472b6"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "type": "diagram",
+      "diagram": "osi",
+      "reveal": true,
+      "caption": "Every message you send passes through *7 layers*",
+      "say": "Every message you send online passes through seven layers before it reaches anyone."
+    },
+    {
+      "type": "diagram",
+      "diagram": "osi",
+      "token": {
+        "path": [
+          "s7",
+          "s6",
+          "s5",
+          "s4"
+        ],
+        "chips": [
+          "DATA",
+          "DATA",
+          "DATA",
+          "TCP|DATA"
+        ]
+      },
+      "caption": "Going down, each layer *adds a header*",
+      "say": "On the way down, each layer wraps your data with its own header."
+    },
+    {
+      "type": "diagram",
+      "diagram": "osi",
+      "token": {
+        "path": [
+          "s4",
+          "s3",
+          "s2",
+          "s1"
+        ],
+        "chips": [
+          "TCP|DATA",
+          "IP|TCP|DATA",
+          "ETH|IP|TCP|DATA",
+          "0110 1011"
+        ]
+      },
+      "caption": "At the bottom, it all turns into *bits*",
+      "say": "Transport adds TCP. Network adds IP. Data link adds Ethernet. Then it all becomes bits."
+    },
+    {
+      "type": "diagram",
+      "diagram": "osi",
+      "token": {
+        "path": [
+          "s1",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "chips": [
+          "0110 1011",
+          "0110 1011",
+          "ETH|IP|TCP|DATA",
+          "IP|TCP|DATA",
+          "TCP|DATA"
+        ]
+      },
+      "caption": "The receiver *strips each header* on the way up",
+      "say": "The bits travel across the wire, and the receiver peels the headers off, one by one."
+    },
+    {
+      "type": "diagram",
+      "diagram": "osi",
+      "token": {
+        "path": [
+          "r4",
+          "r5",
+          "r6",
+          "r7"
+        ],
+        "chips": [
+          "TCP|DATA",
+          "DATA",
+          "DATA",
+          "DATA"
+        ]
+      },
+      "caption": "Until the app gets the *original message*",
+      "say": "Until the app on the other side gets your original message."
+    }
+  ],
+  "captions": "words",
+  "narrator": {
+    "name": "af_heart",
+    "speed": 1.05
+  }
+}

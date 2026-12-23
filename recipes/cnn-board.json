@@ -1,0 +1,996 @@
+{
+  "style": "board",
+  "length": [
+    62,
+    75
+  ],
+  "voice": true,
+  "narrator": {
+    "name": "af_heart",
+    "speed": 0.97
+  },
+  "captions": "phrases",
+  "theme": {
+    "accent": "#ff5a36"
+  },
+  "boards": {
+    "cnn": {
+      "nodes": [],
+      "links": [
+        {
+          "from": "layer1",
+          "to": "layer2",
+          "flow": false
+        },
+        {
+          "from": "layer2",
+          "to": "layer3",
+          "flow": false
+        },
+        {
+          "from": "layer3",
+          "to": "votes",
+          "flow": false
+        },
+        {
+          "from": "votes",
+          "to": "layer3",
+          "label": "error",
+          "color": "#e5322d",
+          "flow": false
+        },
+        {
+          "from": "layer3",
+          "to": "layer2",
+          "label": "error",
+          "color": "#e5322d",
+          "flow": false
+        },
+        {
+          "from": "layer2",
+          "to": "layer1",
+          "label": "error",
+          "color": "#e5322d",
+          "flow": false
+        }
+      ],
+      "visuals": [
+        {
+          "id": "cat",
+          "kind": "grid",
+          "title": "Photo",
+          "x": 500,
+          "y": 300,
+          "of": "cat",
+          "stages": [
+            {
+              "look": "photo"
+            },
+            {
+              "look": "photo",
+              "box": true
+            },
+            {
+              "look": "pixels",
+              "title": "What it gets"
+            },
+            {
+              "look": "pixels",
+              "zoom": true,
+              "title": "Grey pixels"
+            },
+            {
+              "look": "pixels",
+              "shift": 3,
+              "title": "Cat moved"
+            },
+            {
+              "look": "pixels",
+              "title": "Image"
+            },
+            {
+              "look": "pixels",
+              "hold": true
+            },
+            {
+              "look": "pixels",
+              "scan": true
+            },
+            {
+              "look": "pixels",
+              "shift": 3,
+              "title": "Cat moved"
+            }
+          ]
+        },
+        {
+          "id": "patch",
+          "kind": "patch",
+          "title": "Zoomed in: around the eye",
+          "x": 500,
+          "y": 800
+        },
+        {
+          "id": "dense",
+          "kind": "dense",
+          "title": "Fully connected layer",
+          "x": 500,
+          "y": 850
+        },
+        {
+          "id": "calc",
+          "kind": "calc",
+          "title": "One step of convolution",
+          "x": 500,
+          "y": 810
+        },
+        {
+          "id": "fmap",
+          "kind": "grid",
+          "title": "Feature map",
+          "x": 500,
+          "y": 850,
+          "of": "conv",
+          "stages": [
+            {
+              "look": "signed",
+              "blank": true
+            },
+            {
+              "look": "signed",
+              "scan": true
+            },
+            {
+              "look": "signed",
+              "shift": 3
+            },
+            {
+              "look": "relu",
+              "shift": 3,
+              "title": "After ReLU"
+            },
+            {
+              "look": "relu",
+              "shift": 3,
+              "hold": true
+            },
+            {
+              "look": "relu",
+              "shift": 3,
+              "poolScan": true
+            }
+          ]
+        },
+        {
+          "id": "pool",
+          "kind": "grid",
+          "title": "Pooled",
+          "x": 280,
+          "y": 1310,
+          "of": "pool",
+          "size": 260,
+          "stages": [
+            {
+              "look": "relu",
+              "blank": true
+            },
+            {
+              "look": "relu",
+              "shift": 3,
+              "scan": true
+            }
+          ]
+        },
+        {
+          "id": "block",
+          "kind": "poolcalc",
+          "title": "One 2 × 2 block",
+          "x": 690,
+          "y": 1310
+        },
+        {
+          "id": "layer1",
+          "kind": "features",
+          "title": "Early layers: edges",
+          "x": 500,
+          "y": 1700,
+          "of": "edges"
+        },
+        {
+          "id": "layer2",
+          "kind": "features",
+          "title": "Deeper: parts",
+          "x": 500,
+          "y": 2078,
+          "of": "parts"
+        },
+        {
+          "id": "layer3",
+          "kind": "features",
+          "title": "Deepest: a face",
+          "x": 500,
+          "y": 2456,
+          "of": "face"
+        },
+        {
+          "id": "votes",
+          "kind": "bars",
+          "title": "Softmax",
+          "x": 500,
+          "y": 2864,
+          "items": [
+            {
+              "label": "Cat",
+              "score": 6.1
+            },
+            {
+              "label": "Dog",
+              "score": 2.4
+            },
+            {
+              "label": "Fox",
+              "score": 0.9
+            }
+          ]
+        },
+        {
+          "id": "learn",
+          "kind": "learn",
+          "title": "A kernel learning",
+          "x": 500,
+          "y": 3397
+        }
+      ],
+      "pops": [
+        {
+          "id": "hook",
+          "title": "One small photo",
+          "x": 500,
+          "y": 740,
+          "w": 560,
+          "color": "#ff3d8b",
+          "items": [
+            {
+              "kind": "stat",
+              "label": "numbers",
+              "value": 150528
+            },
+            {
+              "kind": "text",
+              "text": "224 × 224 × 3 colours"
+            }
+          ]
+        },
+        {
+          "id": "weights",
+          "title": "Just one layer",
+          "x": 500,
+          "y": 1245,
+          "w": 620,
+          "color": "#8a4dff",
+          "items": [
+            {
+              "kind": "stat",
+              "label": "weights to learn",
+              "value": 150528000
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "title": "Same cat, new spot",
+          "x": 500,
+          "y": 1215,
+          "w": 620,
+          "color": "#8a4dff",
+          "items": [
+            {
+              "kind": "check",
+              "text": "Use what it learned",
+              "ok": false
+            },
+            {
+              "kind": "check",
+              "text": "Learn it all again"
+            }
+          ]
+        },
+        {
+          "id": "nine",
+          "title": "Weights in this kernel",
+          "x": 500,
+          "y": 1260,
+          "w": 620,
+          "color": "#0fa56b",
+          "items": [
+            {
+              "kind": "text",
+              "text": "Grey: 3 × 3 = 9"
+            },
+            {
+              "kind": "text",
+              "text": "Colour: 3 × 3 × 3 = 27"
+            }
+          ]
+        },
+        {
+          "id": "relu",
+          "title": "ReLU: max(0, x)",
+          "x": 500,
+          "y": 1260,
+          "w": 620,
+          "color": "#2f6bff",
+          "items": [
+            {
+              "kind": "text",
+              "text": "−240  →  0"
+            },
+            {
+              "kind": "text",
+              "text": "240  →  240"
+            }
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "Cheat sheet",
+          "x": 540,
+          "y": 845,
+          "w": 800,
+          "color": "#0fa56b",
+          "tilt": -1.5,
+          "pin": "screen",
+          "items": [
+            {
+              "kind": "check",
+              "text": "Convolution: slide a kernel"
+            },
+            {
+              "kind": "check",
+              "text": "ReLU: drop the negatives"
+            },
+            {
+              "kind": "check",
+              "text": "Max pooling: keep the biggest"
+            },
+            {
+              "kind": "check",
+              "text": "Stack: edges, parts, face"
+            },
+            {
+              "kind": "check",
+              "text": "Softmax: scores to percent"
+            },
+            {
+              "kind": "check",
+              "text": "Backprop: nudge every weight"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "x": 540,
+          "y": 1240,
+          "w": 760,
+          "color": "#2f6bff",
+          "tilt": 1.2,
+          "pin": "screen",
+          "items": [
+            {
+              "kind": "text",
+              "text": "Follow for more  →"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "How does it see a cat?",
+      "say": "Your phone knows this is a cat. But all it gets is a hundred and fifty thousand numbers.",
+      "steps": [
+        {
+          "at": 0,
+          "show": [
+            "cat"
+          ],
+          "focus": [
+            "cat"
+          ]
+        },
+        {
+          "on": "cat",
+          "show": [
+            "cat#1"
+          ]
+        },
+        {
+          "on": "gets",
+          "show": [
+            "cat#2"
+          ]
+        },
+        {
+          "on": "hundred",
+          "show": [
+            "hook"
+          ],
+          "focus": [
+            "cat",
+            "hook"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "How does it see a cat?",
+      "say": "Every pixel is a number, from zero to two fifty-five.",
+      "steps": [
+        {
+          "on": "pixel",
+          "hide": [
+            "hook"
+          ],
+          "show": [
+            "cat#3"
+          ],
+          "focus": [
+            "cat",
+            "patch"
+          ]
+        },
+        {
+          "on": "number",
+          "show": [
+            "patch"
+          ],
+          "focus": [
+            "cat",
+            "patch"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "1 · The obvious way",
+      "say": "Wire them all to a thousand neurons, and that's a hundred and fifty million weights. It melts. And if the cat moves, it has to learn it again.",
+      "steps": [
+        {
+          "on": "wire",
+          "hide": [
+            "patch"
+          ],
+          "show": [
+            "dense"
+          ],
+          "focus": [
+            "dense"
+          ],
+          "camera": [
+            "dense",
+            "weights"
+          ]
+        },
+        {
+          "on": "hundred",
+          "show": [
+            "weights"
+          ],
+          "focus": [
+            "dense",
+            "weights"
+          ],
+          "camera": [
+            "dense",
+            "weights"
+          ]
+        },
+        {
+          "on": "melts",
+          "warn": [
+            "dense"
+          ],
+          "show": []
+        },
+        {
+          "on": "cat",
+          "hide": [
+            "weights"
+          ],
+          "show": [
+            "cat#4"
+          ],
+          "focus": [
+            "cat",
+            "dense"
+          ],
+          "camera": [
+            "cat",
+            "dense",
+            "again"
+          ]
+        },
+        {
+          "on": "learn",
+          "show": [
+            "again"
+          ],
+          "focus": [
+            "cat",
+            "dense",
+            "again"
+          ],
+          "camera": [
+            "cat",
+            "dense",
+            "again"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "2 · Convolution",
+      "say": "So a CNN uses a kernel. A three by three grid of weights. Lay it on the image. Multiply each pair. Add them up. That's one output number. Now slide it across, and repeat. That's a convolution.",
+      "steps": [
+        {
+          "on": "kernel",
+          "hide": [
+            "dense",
+            "again"
+          ],
+          "show": [
+            "calc",
+            "cat#5"
+          ],
+          "focus": [
+            "calc"
+          ],
+          "camera": [
+            "cat",
+            "calc"
+          ]
+        },
+        {
+          "on": "lay",
+          "show": [
+            "cat#6",
+            "calc#1"
+          ],
+          "focus": [
+            "cat",
+            "calc"
+          ],
+          "camera": [
+            "cat",
+            "calc"
+          ]
+        },
+        {
+          "on": "multiply",
+          "show": [
+            "calc#2"
+          ],
+          "camera": [
+            "cat",
+            "calc"
+          ]
+        },
+        {
+          "on": "add",
+          "show": [
+            "calc#3"
+          ],
+          "camera": [
+            "cat",
+            "calc"
+          ]
+        },
+        {
+          "on": "slide",
+          "hide": [
+            "calc"
+          ],
+          "show": [
+            "fmap",
+            "cat#7",
+            "fmap#1"
+          ],
+          "focus": [
+            "cat",
+            "fmap"
+          ],
+          "camera": [
+            "cat",
+            "fmap"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "3 · The feature map",
+      "say": "This kernel finds vertical edges. Its output is called a feature map. Same nine weights, everywhere, so the cat can move.",
+      "steps": [
+        {
+          "on": "vertical",
+          "focus": [
+            "fmap"
+          ],
+          "camera": [
+            "fmap",
+            "nine"
+          ],
+          "show": []
+        },
+        {
+          "on": "nine",
+          "show": [
+            "nine"
+          ],
+          "focus": [
+            "fmap",
+            "nine"
+          ],
+          "camera": [
+            "fmap",
+            "nine"
+          ]
+        },
+        {
+          "on": "cat",
+          "hide": [
+            "nine"
+          ],
+          "show": [
+            "cat#8",
+            "fmap#2"
+          ],
+          "focus": [
+            "cat",
+            "fmap"
+          ],
+          "camera": [
+            "cat",
+            "fmap"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 3.7,
+      "heading": "4 · ReLU",
+      "say": "Then ReLU turns every negative into zero.",
+      "steps": [
+        {
+          "on": "relu",
+          "show": [
+            "relu"
+          ],
+          "focus": [
+            "fmap",
+            "relu"
+          ],
+          "camera": [
+            "fmap",
+            "relu"
+          ]
+        },
+        {
+          "on": "negative",
+          "show": [
+            "fmap#3"
+          ],
+          "camera": [
+            "fmap",
+            "relu"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 4.7,
+      "heading": "5 · Max pooling",
+      "say": "Max pooling takes each two by two block, and keeps the biggest.",
+      "steps": [
+        {
+          "on": "pooling",
+          "hide": [
+            "relu"
+          ],
+          "focus": [
+            "fmap"
+          ],
+          "camera": [
+            "fmap",
+            "pool",
+            "block"
+          ],
+          "show": []
+        },
+        {
+          "on": "two",
+          "show": [
+            "fmap#4",
+            "block"
+          ],
+          "focus": [
+            "fmap",
+            "block"
+          ],
+          "camera": [
+            "fmap",
+            "pool",
+            "block"
+          ]
+        },
+        {
+          "on": "keeps",
+          "show": [
+            "block#1",
+            "pool",
+            "fmap#5",
+            "pool#1"
+          ],
+          "focus": [
+            "fmap",
+            "pool",
+            "block"
+          ],
+          "camera": [
+            "fmap",
+            "pool",
+            "block"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "6 · Stack the layers",
+      "say": "Now stack it. Early layers find edges. Deeper layers find ears and eyes. Then a whole face.",
+      "steps": [
+        {
+          "on": "early",
+          "show": [
+            "layer1"
+          ],
+          "focus": [
+            "layer1"
+          ],
+          "camera": [
+            "layer1",
+            "layer2"
+          ]
+        },
+        {
+          "on": "deeper",
+          "show": [
+            "layer2",
+            "layer1>layer2"
+          ],
+          "focus": [
+            "layer1",
+            "layer2"
+          ],
+          "camera": [
+            "layer1",
+            "layer2"
+          ]
+        },
+        {
+          "on": "whole",
+          "show": [
+            "layer3",
+            "layer2>layer3"
+          ],
+          "focus": [
+            "layer1",
+            "layer2",
+            "layer3"
+          ],
+          "camera": [
+            "layer1",
+            "layer2",
+            "layer3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "7 · The answer",
+      "say": "Softmax turns the final scores into percentages. Cat, ninety-seven.",
+      "steps": [
+        {
+          "on": "softmax",
+          "hide": [
+            "block"
+          ],
+          "show": [
+            "votes",
+            "layer3>votes"
+          ],
+          "focus": [
+            "layer3",
+            "votes"
+          ],
+          "camera": [
+            "layer3",
+            "votes"
+          ]
+        },
+        {
+          "on": "percent",
+          "show": [
+            "votes#1"
+          ],
+          "camera": [
+            "layer3",
+            "votes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "8 · How it learns",
+      "say": "And nobody writes those kernels. They start out random. Backpropagation traces the error back, and every weight gets nudged.",
+      "steps": [
+        {
+          "on": "kernels",
+          "show": [
+            "learn"
+          ],
+          "focus": [
+            "learn"
+          ],
+          "camera": [
+            "learn"
+          ]
+        },
+        {
+          "on": "backprop",
+          "hide": [
+            "layer1>layer2",
+            "layer2>layer3",
+            "layer3>votes"
+          ],
+          "show": [
+            "votes>layer3"
+          ],
+          "focus": [
+            "votes",
+            "layer3"
+          ],
+          "camera": [
+            "layer1",
+            "layer2",
+            "layer3",
+            "votes"
+          ]
+        },
+        {
+          "on": "traces",
+          "show": [
+            "layer3>layer2"
+          ],
+          "focus": [
+            "votes",
+            "layer3",
+            "layer2"
+          ],
+          "camera": [
+            "layer1",
+            "layer2",
+            "layer3",
+            "votes"
+          ]
+        },
+        {
+          "on": "back",
+          "show": [
+            "layer2>layer1"
+          ],
+          "focus": [
+            "layer1",
+            "layer2",
+            "layer3",
+            "votes"
+          ],
+          "camera": [
+            "layer1",
+            "layer2",
+            "layer3",
+            "votes"
+          ]
+        },
+        {
+          "on": "every",
+          "show": [
+            "learn#1"
+          ],
+          "focus": [
+            "learn"
+          ],
+          "camera": [
+            "learn"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "board": "cnn",
+      "seconds": 1,
+      "heading": "The whole idea",
+      "say": "Slide, shrink, stack. Save this for your next interview, and follow for more.",
+      "steps": [
+        {
+          "on": "stack",
+          "show": [
+            "recap"
+          ],
+          "focus": [
+            "recap"
+          ],
+          "camera": [
+            "cat",
+            "fmap",
+            "pool",
+            "layer1",
+            "layer2",
+            "layer3",
+            "votes",
+            "learn"
+          ]
+        },
+        {
+          "on": "follow",
+          "show": [
+            "next"
+          ],
+          "focus": [
+            "recap",
+            "next"
+          ]
+        }
+      ]
+    }
+  ],
+  "channel": "tech",
+  "post": {
+    "title": "How your phone knows it's a cat: CNNs in 70 seconds",
+    "caption": "Your phone sees 150,000 numbers, not a cat. Here's how a CNN turns them into \"cat, 97%\".",
+    "summary": "How a convolutional neural network (CNN) recognises a picture: pixels as numbers, why wiring every pixel to every neuron fails, kernels and convolution, feature maps, ReLU, max pooling, stacked layers, softmax, and how backpropagation learns the kernels.",
+    "hashtags": [
+      "#ai",
+      "#machinelearning"
+    ],
+    "coverAt": 0.5
+  }
+}

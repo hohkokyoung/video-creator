@@ -1,0 +1,425 @@
+{
+ "style": "3d",
+ "length": [
+  62,
+  75
+ ],
+ "voice": true,
+ "narrator": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "captions": "phrases",
+ "music": {
+  "track": "beat",
+  "volume": 0.1
+ },
+ "scenes": [
+  {
+   "type": "3d",
+   "set": "globe",
+   "action": {
+    "kind": "spin"
+   },
+   "say": "Right now, you're spinning at up to sixteen hundred and seventy kilometers an hour.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "close",
+     "at": 2.6
+    }
+   ],
+   "counter": {
+    "kicker": "RIGHT NOW",
+    "value": "1,670 km/h",
+    "note": "how fast the equator spins"
+   }
+  },
+  {
+   "type": "3d",
+   "set": "main-street",
+   "action": {
+    "kind": "walk",
+    "at": 99
+   },
+   "say": "You just can't feel it.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "close",
+     "at": 1.0
+    }
+   ],
+   "seconds": 2.6
+  },
+  {
+   "type": "3d",
+   "set": "globe",
+   "action": {
+    "kind": "stop",
+    "at": 1.15
+   },
+   "say": "Now imagine Earth stops. For one single second.",
+   "shots": [
+    {
+     "shot": "front",
+     "at": 0
+    },
+    {
+     "shot": "close",
+     "at": 1.9
+    }
+   ],
+   "effects": [
+    "flash",
+    "jolt"
+   ],
+   "sfx": [
+    {
+     "sound": "rumble",
+     "at": 1.1
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "main-street",
+   "action": {
+    "kind": "flung",
+    "at": 0.3
+   },
+   "say": "The ground stops. But you don't.",
+   "shots": [
+    {
+     "shot": "front",
+     "at": 0
+    },
+    {
+     "shot": "chase",
+     "at": 1.3
+    }
+   ],
+   "seconds": 4.2,
+   "sfx": [
+    {
+     "sound": "crash",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "pole",
+   "action": {
+    "kind": "none"
+   },
+   "say": "At the pole, almost nothing happens. A researcher wouldn't even notice.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "close",
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "paris",
+   "action": {
+    "kind": "flung",
+    "at": 0.4
+   },
+   "say": "In a city like Paris, you're thrown east at about eleven hundred kilometers an hour. That's faster than a passenger jet.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "chase",
+     "at": 1.8
+    },
+    {
+     "shot": "orbit",
+     "at": 4.6
+    }
+   ],
+   "counter": {
+    "kicker": "PARIS",
+    "value": "1,100 km/h",
+    "note": "thrown east"
+   },
+   "sfx": [
+    {
+     "sound": "crash",
+     "at": 0.6
+    },
+    {
+     "sound": "whoosh",
+     "at": 4.6
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "equator-town",
+   "action": {
+    "kind": "flung",
+    "at": 0.4
+   },
+   "say": "At the equator, it's sixteen seventy. Faster than sound.",
+   "shots": [
+    {
+     "shot": "front",
+     "at": 0
+    },
+    {
+     "shot": "chase",
+     "at": 1.6
+    }
+   ],
+   "seconds": 4.2,
+   "counter": {
+    "kicker": "EQUATOR",
+    "value": "1,670 km/h",
+    "note": "faster than sound"
+   },
+   "sfx": [
+    {
+     "sound": "thump",
+     "at": 0.5
+    },
+    {
+     "sound": "crash",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "woods",
+   "action": {
+    "kind": "flung",
+    "at": 0.3
+   },
+   "say": "The air keeps moving too. A wind faster than any hurricane flattens forests.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "low",
+     "at": 3.0
+    }
+   ],
+   "sfx": [
+    {
+     "sound": "wind",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "harbour",
+   "action": {
+    "kind": "flung",
+    "at": 0.3
+   },
+   "say": "The oceans don't stop either. Whole seas pour sideways onto the land.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "low",
+     "at": 3.2
+    }
+   ],
+   "sfx": [
+    {
+     "sound": "rumble",
+     "at": 0.2
+    },
+    {
+     "sound": "crash",
+     "at": 3.0
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "equator-town",
+   "action": {
+    "kind": "flung",
+    "at": 0.2
+   },
+   "say": "In that one second, loose things at the equator fly almost half a kilometer east.",
+   "shots": [
+    {
+     "shot": "overhead",
+     "at": 0
+    }
+   ],
+   "counter": {
+    "kicker": "IN ONE SECOND",
+    "value": "464 m",
+    "note": "how far loose things fly"
+   },
+   "sfx": [
+    {
+     "sound": "whoosh",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "city",
+   "action": {
+    "kind": "flung",
+    "at": 0.4
+   },
+   "say": "Buildings bolted to the ground take the full hit. Most of them crack.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "low",
+     "at": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "sound": "rumble",
+     "at": 0.3
+    },
+    {
+     "sound": "glass",
+     "at": 2.6
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "globe",
+   "action": {
+    "kind": "restart",
+    "at": 1.5
+   },
+   "say": "Then the second is over. Earth starts spinning again.",
+   "shots": [
+    {
+     "shot": "front",
+     "at": 0
+    }
+   ],
+   "effects": [
+    "flash"
+   ],
+   "sfx": [
+    {
+     "sound": "whoosh",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "main-street",
+   "action": {
+    "kind": "restart",
+    "at": 0.5
+   },
+   "say": "And everything bolted down gets yanked a second time.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "low",
+     "at": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "sound": "crash",
+     "at": 0.6
+    },
+    {
+     "sound": "glass",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "woods",
+   "action": {
+    "kind": "settle"
+   },
+   "say": "Strangely, the wind calms down. The air never stopped, so it's moving with the ground again.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "close",
+     "at": 2.8
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "main-street",
+   "action": {
+    "kind": "settle"
+   },
+   "say": "But everything that crashed in that one second stays crashed.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    },
+    {
+     "shot": "close",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "type": "3d",
+   "set": "globe",
+   "action": {
+    "kind": "none"
+   },
+   "say": "One second did all this. Follow for more.",
+   "shots": [
+    {
+     "shot": "wide",
+     "at": 0
+    }
+   ],
+   "seconds": 3.6,
+   "banner": {
+    "text": "Follow for more",
+    "at": 1.3
+   }
+  }
+ ]
+}
